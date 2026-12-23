@@ -1,0 +1,84 @@
+diff --git a/dm/games/01006A800016E000/cheats_13.0.5.tsv b/dm/games/01006A800016E000/cheats_13.0.5.tsv
+new file mode 100644
+index 00000000..643a8f26
+--- /dev/null
++++ b/dm/games/01006A800016E000/cheats_13.0.5.tsv
+@@ -0,0 +1,18 @@
++# Super Smash Bros. Ultimate 13.0.5 (v2031616, main 21450C647B8C5940): the cheats that change code (dm/tools/cheat_sites.py). From the public 13.0.0 to 13.0.4 lists
++# (Cheats Hunter, nx-cheats-db); every place was read in this main first. Address, the game's word, switch, cheat, code
++002da180	d10603ff	1	Computer Players Stand Still	d65f03c0
++003ddc78	1e2e1000	13	Knockback x31	1e27f000
++003ddc78	1e2e1000	12	Knockback x2	1e201000
++003ddf08	1e2e1000	13	Knockback x31	1e27f000
++003ddf08	1e2e1000	12	Knockback x2	1e201000
++003e6610	540000e1	0	Player 1: Invincible	34000049 54000041 b:3e6614 b:3e662c
++00621354	1e2e1000	11	Jump Height x2	1e201000
++00621354	1e2e1000	10	Jump Height x1.75	1e2f9000
++00621354	1e2e1000	9	Jump Height x1.5	1e2f1000
++00621354	1e2e1000	8	Jump Height x1.25	1e2e9000
++00630178	1e2e1000	7	Run Speed x2	1e201000
++00630178	1e2e1000	6	Run Speed x1.75	1e2f9000
++00630178	1e2e1000	5	Run Speed x1.5	1e2f1000
++00630178	1e2e1000	4	Run Speed x1.25	1e2e9000
++006c6220	6dbb2beb	3	One-Hit KO	d65f03c0
++015c9190	d102c3ff	2	Bosses Stand Still	d65f03c0
+diff --git a/dm/games/01006A800016E000/patches.py b/dm/games/01006A800016E000/patches.py
+index f44e6192..1c9ebde6 100644
+--- a/dm/games/01006A800016E000/patches.py
++++ b/dm/games/01006A800016E000/patches.py
+@@ -1,3 +1,4 @@
++from pathlib import Path
+ # Super Smash Bros. Ultimate (01006A800016E000): the rewriter's patches of this game's own builds.
+ #
+ # The nu:: engine allocator reserves 62 GB of address space with nn::os::AllocateAddressRegion(0xf80000000) and hands it out in 64 KB units:
+@@ -185,12 +186,18 @@ def camera_aspect(ctx):
+     ctx.capabilities.add('CAMERA_ASPECT')
+ 
+ 
++# The player's cheats as switches in the game's code; the cheat file packed with --mods turns them on
++import cheat_sites
++cheats = cheat_sites.stubs(Path(__file__).with_name('cheats_13.0.5.tsv'), 0x744c000)
++
++
+ def smash_stubs(ctx):
+     if not getattr(ctx, 'state', 0):   # no switch page: nothing written, a red line
+         print('[RED] the nopus poll (DM_SMASH_OPUS_POLL_US): no switch page in this module; left out'); return
+     getattr(ctx, 'env', lambda *a: None)('DM_SMASH_OPUS_POLL_US', sw_opus, 4000, 1000, 10000)   # 4 ms by default (the test policy: efficiency on); 0 or 1000 = as shipped
+     opus_poll(ctx)
+     camera_aspect(ctx)
++    cheats(ctx)
+ 
+ 
+ smash_stubs.switches = True   # its game switch needs a switch page (patch_nso.py SW_WANT): this main has no frame step
+diff --git a/dm/host/hle_hid.c b/dm/host/hle_hid.c
+index 289577fd..9da2d9b2 100644
+--- a/dm/host/hle_hid.c
++++ b/dm/host/hle_hid.c
+@@ -289,6 +289,12 @@ static void *ctl_main(void *arg) {
+                 if (!strncmp(line, "amiibo ", 7)) { int dm_amiibo_scan(const char *path); dm_amiibo_scan(line + 7); continue; }
+                 if (!strcmp(line, "amiibo-remove")) { void dm_amiibo_remove(void); dm_amiibo_remove(); continue; }
+                 if (!strcmp(line, "dump")) { crash_dump_now("DM_CTL dump"); continue; }
++                if (!strncmp(line, "cheat ", 6)) {   // cheat <row> [0|1]: the row's state, set first when a value is given, and what it would write now (dm_cheat_preview)
++                    char *e2; int i = (int)strtol(line + 6, &e2, 10); while (*e2 == ' ') e2++;
++                    if (e2 == line + 6 || i < 0 || i >= dm_cheats_ncheats() || dm_cheat_kind_at(i)) { LOG("[RED] DM_CTL cheat wants the row of a plain cheat, 0 to %d", dm_cheats_ncheats() - 1); continue; }
++                    if (*e2 && (atoi(e2) != 0) != dm_cheat_on_at(i)) dm_cheat_toggle(i);
++                    static char now[4096]; now[0] = 0; int w = dm_cheat_preview(i, now, sizeof now);
++                    LOG("DM_CTL: cheat %d %s: %s; %d writes: %s", i, dm_cheat_name_at(i), dm_cheat_on_at(i) ? "on" : "off", w, now); continue; }
+                 if (!strncmp(line, "atrace ", 7)) { void probe_atrace(uint64_t lo, uint64_t n); char *e2; uint64_t a = strtoull(line + 7, &e2, 16); probe_atrace(a, strtoull(e2, NULL, 0)); continue; }   // probe.c
+                 if (!strncmp(line, "program ", 8)) { void dm_oe_execute(int index, const void *param, size_t n); LOG("DM_CTL: oe::ExecuteProgram(%d)", atoi(line + 8)); dm_oe_execute(atoi(line + 8), NULL, 0); continue; }
+                 if (!strncmp(line, "webshot ", 8)) { void front_web_shot(const char *path); front_web_shot(line + 8); continue; }
+diff --git a/scripts/build_ipa_from_nsp.py b/scripts/build_ipa_from_nsp.py
+index 0c4841e6..afbb2397 100755
+--- a/scripts/build_ipa_from_nsp.py
++++ b/scripts/build_ipa_from_nsp.py
+@@ -1851,8 +1851,9 @@ def patch_files(repo, exe_dir, mods, game_id=None):
+     shared = [repo / 'dm/tools/sdk_patches.py', repo / 'dm/tools/engine_patches.py']   # their MATCH_CUTS apply to every game's module of a kind
+     files = {}
+     for p in shared + sorted((repo / 'dm/games').glob('*/patches.py')) + extra: files.setdefault(p.resolve(), p)
+-    return [p for p in files.values()
++    used = [p for p in files.values()
+             if p in shared or p.parent.name == selected or any(i in p.read_text(errors='replace') for i in ids)]
++    return used + [t for p in used if p not in shared for t in sorted(p.parent.glob('cheats_*.tsv'))]   # the cheats' code a patches.py reads beside it (cheat_sites.py)
+ 
+ 
+ def collect_nros(py, repo, romfs, dst, env, logs):

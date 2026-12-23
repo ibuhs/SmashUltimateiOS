@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="SmashUltimateiOS: Super Smash Bros. Ultimate, native on iPhone">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120b33"/><stop offset="0.5" stop-color="#4b2a86"/><stop offset="0.82" stop-color="#e0607a"/><stop offset="1" stop-color="#ffb27a"/></linearGradient>
+<radialGradient id="sun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff4d0"/><stop offset="0.3" stop-color="#ffc27d" stop-opacity="0.7"/><stop offset="1" stop-color="#ff7a6a" stop-opacity="0"/></radialGradient>
+<linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3a8c"/><stop offset="1" stop-color="#1a1140"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d0826" stop-opacity="0.92"/><stop offset="0.5" stop-color="#0d0826" stop-opacity="0.4"/><stop offset="0.75" stop-color="#0d0826" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1280" height="400" fill="url(#sky)"/>
+<circle cx="751" cy="46" r="2" fill="#fff" opacity="0.69"/>
+<circle cx="494" cy="145" r="1" fill="#fff" opacity="0.52"/>
+<circle cx="479" cy="137" r="1" fill="#fff" opacity="0.32"/>
+<circle cx="864" cy="115" r="1" fill="#fff" opacity="0.44"/>
+<circle cx="984" cy="116" r="1" fill="#fff" opacity="0.80"/>
+<circle cx="546" cy="65" r="1" fill="#fff" opacity="0.65"/>
+<circle cx="826" cy="20" r="1" fill="#fff" opacity="0.33"/>
+<circle cx="556" cy="82" r="2" fill="#fff" opacity="0.39"/>
+<circle cx="540" cy="154" r="1.5" fill="#fff" opacity="0.64"/>
+<circle cx="1118" cy="54" r="1" fill="#fff" opacity="0.65"/>
+<circle cx="1074" cy="56" r="1.5" fill="#fff" opacity="0.36"/>
+<circle cx="1149" cy="24" r="1" fill="#fff" opacity="0.67"/>
+<circle cx="928" cy="182" r="2" fill="#fff" opacity="0.77"/>
+<circle cx="896" cy="157" r="2" fill="#fff" opacity="0.52"/>
+<circle cx="674" cy="54" r="1" fill="#fff" opacity="0.35"/>
+<circle cx="727" cy="142" r="2" fill="#fff" opacity="0.83"/>
+<circle cx="1166" cy="122" r="1.5" fill="#fff" opacity="0.67"/>
+<circle cx="494" cy="38" r="2" fill="#fff" opacity="0.40"/>
+<circle cx="770" cy="46" r="2" fill="#fff" opacity="0.55"/>
+<circle cx="1104" cy="27" r="1.5" fill="#fff" opacity="0.50"/>
+<circle cx="778" cy="160" r="2" fill="#fff" opacity="0.65"/>
+<circle cx="887" cy="25" r="1" fill="#fff" opacity="0.87"/>
+<circle cx="905" cy="186" r="1" fill="#fff" opacity="0.34"/>
+<circle cx="1138" cy="87" r="2" fill="#fff" opacity="0.47"/>
+<circle cx="815" cy="179" r="1.5" fill="#fff" opacity="0.31"/>
+<circle cx="892" cy="98" r="1" fill="#fff" opacity="0.67"/>
+<circle cx="925" cy="23" r="1" fill="#fff" opacity="0.76"/>
+<circle cx="552" cy="71" r="2" fill="#fff" opacity="0.53"/>
+<circle cx="928" cy="28" r="1" fill="#fff" opacity="0.57"/>
+<circle cx="982" cy="79" r="1" fill="#fff" opacity="0.79"/>
+<circle cx="983" cy="79" r="2" fill="#fff" opacity="0.89"/>
+<circle cx="1119" cy="105" r="1" fill="#fff" opacity="0.39"/>
+<circle cx="600" cy="46" r="1" fill="#fff" opacity="0.70"/>
+<circle cx="432" cy="132" r="1" fill="#fff" opacity="0.46"/>
+<circle cx="424" cy="45" r="2" fill="#fff" opacity="0.62"/>
+<circle cx="1044" cy="152" r="1.5" fill="#fff" opacity="0.87"/>
+<circle cx="1127" cy="139" r="1" fill="#fff" opacity="0.57"/>
+<circle cx="1218" cy="182" r="2" fill="#fff" opacity="0.54"/>
+<circle cx="823" cy="34" r="2" fill="#fff" opacity="0.68"/>
+<circle cx="483" cy="56" r="1" fill="#fff" opacity="0.89"/>
+<circle cx="871" cy="49" r="1" fill="#fff" opacity="0.50"/>
+<circle cx="473" cy="34" r="1" fill="#fff" opacity="0.64"/>
+<circle cx="969" cy="33" r="1.5" fill="#fff" opacity="0.67"/>
+<circle cx="492" cy="61" r="2" fill="#fff" opacity="0.39"/>
+<circle cx="678" cy="96" r="1.5" fill="#fff" opacity="0.58"/>
+<circle cx="538" cy="132" r="2" fill="#fff" opacity="0.59"/>
+<circle cx="739" cy="29" r="1" fill="#fff" opacity="0.36"/>
+<circle cx="770" cy="75" r="2" fill="#fff" opacity="0.80"/>
+<circle cx="585" cy="140" r="1" fill="#fff" opacity="0.42"/>
+<circle cx="960" cy="100" r="1" fill="#fff" opacity="0.71"/>
+<circle cx="447" cy="143" r="1.5" fill="#fff" opacity="0.89"/>
+<circle cx="513" cy="186" r="1.5" fill="#fff" opacity="0.61"/>
+<circle cx="591" cy="99" r="1" fill="#fff" opacity="0.62"/>
+<circle cx="1217" cy="136" r="1.5" fill="#fff" opacity="0.68"/>
+<circle cx="1047" cy="57" r="1" fill="#fff" opacity="0.79"/>
+<circle cx="1177" cy="66" r="1" fill="#fff" opacity="0.61"/>
+<circle cx="784" cy="15" r="1" fill="#fff" opacity="0.77"/>
+<circle cx="903" cy="74" r="1" fill="#fff" opacity="0.72"/>
+<circle cx="772" cy="122" r="1.5" fill="#fff" opacity="0.87"/>
+<circle cx="793" cy="28" r="1" fill="#fff" opacity="0.36"/>
+<circle cx="901" cy="58" r="1.5" fill="#fff" opacity="0.42"/>
+<circle cx="1059" cy="164" r="1" fill="#fff" opacity="0.59"/>
+<circle cx="1088" cy="96" r="1" fill="#fff" opacity="0.80"/>
+<circle cx="542" cy="107" r="1" fill="#fff" opacity="0.59"/>
+<circle cx="602" cy="119" r="1.5" fill="#fff" opacity="0.35"/>
+<circle cx="1159" cy="109" r="2" fill="#fff" opacity="0.54"/>
+<circle cx="506" cy="48" r="1" fill="#fff" opacity="0.90"/>
+<circle cx="448" cy="46" r="2" fill="#fff" opacity="0.78"/>
+<circle cx="569" cy="164" r="2" fill="#fff" opacity="0.69"/>
+<circle cx="778" cy="47" r="1" fill="#fff" opacity="0.31"/>
+<circle cx="965" cy="285" r="250" fill="url(#sun)"/>
+<ellipse cx="520" cy="372" rx="230" ry="34" fill="#ffd9c2" opacity="0.55"/>
+<ellipse cx="800" cy="390" rx="300" ry="44" fill="#ffd9c2" opacity="0.7"/>
+<ellipse cx="1120" cy="376" rx="240" ry="38" fill="#ffd9c2" opacity="0.6"/>
+<ellipse cx="1260" cy="350" rx="150" ry="26" fill="#ffd9c2" opacity="0.45"/>
+<ellipse cx="300" cy="392" rx="260" ry="34" fill="#ffd9c2" opacity="0.5"/>
+<ellipse cx="690" cy="356" rx="110" ry="16" fill="#ffd9c2" opacity="0.4"/>
+<path d="M740 268 L1190 268 L1160 296 L1105 312 L1072 344 L1020 352 L975 386 L930 356 L880 346 L845 314 L782 298 Z" fill="url(#rock)"/>
+<rect x="728" y="254" width="474" height="18" rx="8" fill="#f4f1ff"/><rect x="728" y="267" width="474" height="7" rx="3" fill="#6f5bd6"/>
+<rect x="790" y="186" width="120" height="12" rx="6" fill="#f4f1ff"/><rect x="790" y="195" width="120" height="5" rx="2.5" fill="#6f5bd6"/><rect x="1020" y="186" width="120" height="12" rx="6" fill="#f4f1ff"/><rect x="1020" y="195" width="120" height="5" rx="2.5" fill="#6f5bd6"/><rect x="905" y="118" width="120" height="12" rx="6" fill="#f4f1ff"/><rect x="905" y="127" width="120" height="5" rx="2.5" fill="#6f5bd6"/>
+<rect width="1280" height="400" fill="url(#fade)"/>
+<g font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif">
+<text x="64" y="156" font-size="50" font-weight="800" fill="#ffffff">Super Smash Bros. Ultimate</text>
+<text x="66" y="206" font-size="28" font-weight="500" fill="#ffc27d">Native on iPhone. No emulated CPU.</text>
+<text x="66" y="258" font-size="20" fill="#e3dcff">The Switch version's own ARM64 code, drawn with Metal 4</text>
+<text x="66" y="288" font-size="20" fill="#e3dcff">60 FPS, with 25 cheats in the in-game menu</text>
+</g>
+</svg>
