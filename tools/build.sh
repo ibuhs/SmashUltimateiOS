@@ -11,6 +11,8 @@ if [ -z "${NO_CHEATS:-}" ]; then mods=(--mods "$root/mods"); fi
 [ -f nx18/.smash-patched ] || { echo "run tools/setup.sh first"; exit 1; }
 mkdir -p local
 common=("$game" -k "$keys" --title-id 01006A800016E000 -p v2031616 --app-name "Super Smash Bros. Ultimate" --work-dir "$root/local/build" --progress lines ${mods[@]+"${mods[@]}"})
+inside=$(find "$game" -mindepth 2 -type f \( -iname '*.nsp' -o -iname '*.nsz' -o -iname '*.xci' -o -iname '*.xcz' \) ! -name '._*' | wc -l | tr -d ' ')
+[ "$inside" = 0 ] || { echo "$inside game or DLC files are in folders inside $1: they would be left out. Move them beside the game."; exit 1; }
 cd nx18; export PATH="$PWD/.venv/bin:$PATH"
 case $target in
   iphone) python scripts/build_ipa_from_nsp.py "${common[@]}" --platform ios --device iphone -o "$root/local/SuperSmashBrosUltimate.ipa" ;;

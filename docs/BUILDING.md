@@ -14,7 +14,7 @@ From your own game files to an app on your iPhone.
 | **Update** | **13.0.5** (`v2031616`). The cheats are for this version |
 | **Keys** | `prod.keys` from your own console |
 
-Put the game, the update and any DLC you own in one folder with nothing else in it. This port was built from `.nsp` files; the DLC can sit in a folder of its own inside.
+Put the game, the update and any DLC you own in one folder with nothing else in it. This port was built from `.nsp` files; the DLC files must lie **directly beside the game**, because files in a folder inside it are not read. The build prints one `DLC index` line for each one it found.
 
 ## 1. Get the tools
 
